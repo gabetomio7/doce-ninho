@@ -30,6 +30,32 @@ h3{margin:12px 0 4px;font-size:15px}small{color:#6b7a99}
 .tt{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);background:#12305e;color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;z-index:6;white-space:nowrap}
 .hint{font-size:12px;color:var(--mut);margin-top:8px;text-align:center;max-width:390px}
 .emo button{border:2px solid transparent;background:#f1f5fc;border-radius:12px;font-size:26px;padding:4px 8px;cursor:pointer}.emo button.on{border-color:var(--b)}
+:root{--bg:#f2f4f9;--b:#2563eb;--ln:#eef1f7}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg)}
+.top h1{font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--mut);text-transform:uppercase}
+.roles{background:#e4e8f1;padding:4px;border-radius:14px;display:inline-flex}.roles button{background:none;color:#5b6b8c;font-weight:600;font-size:13px;padding:8px 16px;border-radius:11px;transition:.2s}.roles button.on{background:#fff;color:#12305e;box-shadow:0 2px 8px #1a2b5014}
+.phone{border:7px solid #15171c;border-radius:46px;background:#f8f9fd;box-shadow:0 30px 60px -20px #1a2b5055}
+.phone::before{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:#15171c;border-radius:14px;z-index:4}
+.sb{padding:12px 26px 0;font-size:12px;font-weight:600;color:#12305e}
+.hd{padding:14px 20px 6px;font-size:26px;font-weight:700;letter-spacing:-.025em;gap:12px}.hd b{font-weight:700}.hd button{background:#fff;box-shadow:0 1px 3px #1a2b501a;width:34px;height:34px;font-size:15px;color:#12305e}
+#sc{padding:6px 18px 20px}
+.c{border:0;border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 1px 2px #1a2b500a,0 6px 20px -6px #1a2b5014}
+.c.hero{background:linear-gradient(135deg,#2563eb,#6d8dff);color:#fff;box-shadow:0 14px 30px -12px #2563eb99}.c.hero small{color:#dce6ff}.c.hero .av{background:#ffffff30;width:62px;height:62px;font-size:34px}
+h3{margin:22px 2px 6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+small{color:#7b89a6;font-size:12.5px}
+.pill{font-weight:600;font-size:11.5px;padding:4px 11px}
+.bt{border-radius:16px;padding:14px;font-size:14.5px;font-weight:600;background:var(--b);box-shadow:0 8px 18px -8px #2563eb99;transition:.15s}.bt:active{transform:scale(.98)}.bt.o{background:#f97316;box-shadow:0 8px 18px -8px #f9731699}.bt.g{background:#16a34a;box-shadow:0 8px 18px -8px #16a34a99}.bt.l{background:#eaf0fe;color:var(--b);box-shadow:none}
+.grid{gap:12px}.grid button{border:0;border-radius:20px;padding:18px 8px;font-weight:600;font-size:12.5px;box-shadow:0 1px 2px #1a2b500a,0 6px 20px -6px #1a2b5014;transition:.15s}.grid button:active{transform:scale(.97)}
+.grid i{background:#eef3ff!important;border-radius:16px;width:46px;height:46px;font-size:22px}
+.av{background:linear-gradient(135deg,#ffe29a,#ffb36b)}
+.bar{height:6px;background:#eef1f7}.bar b{background:linear-gradient(90deg,#22c55e,#86efac);border-radius:4px}
+input,textarea,select{background:#f1f4fa;border:1px solid transparent;border-radius:14px;padding:12px;outline:none}input:focus,textarea:focus,select:focus{border-color:#2563eb;background:#fff}
+hr{border-top-color:#f0f2f7!important}
+.nav{background:#fffffff0;border-top:0;margin:0 12px 10px;border-radius:22px;box-shadow:0 6px 24px -6px #1a2b5030;padding:4px}.nav button{border-radius:18px;font-size:10.5px;font-weight:500;padding:8px 2px;transition:.2s}.nav button span{font-size:18px;filter:grayscale(1) opacity(.55)}.nav button.on{background:#eaf0fe;color:var(--b);font-weight:600}.nav button.on span{filter:none}
+.tiles{gap:8px}.tiles div{border-radius:16px}
+.mo{background:#0f1b3a66;backdrop-filter:blur(2px)}.mo>div{border-radius:26px 26px 0 0;padding:22px 20px 26px}
+.tt{background:#15171c;bottom:96px;font-weight:500;box-shadow:0 8px 24px #0004}
+.emo button{border-radius:14px;background:#f1f4fa}
 </style></head><body>
 <div class="top"><h1>Doce Ninho · Mockup navegável</h1>
 <div class="roles" id="roles"></div></div>
@@ -56,7 +82,7 @@ const grid=()=>'<div class="grid">'+M.map(m=>`<button onclick="go('${m[0]}')"><i
 const pend=()=>S.auth?0:1;
 const SC={
 home:()=>['Olá, Mariana!',`<small>Veja como está seu filho(a) hoje:</small>
-<div class="c row"><div class="av">👧</div><div><b>Isabela</b><br><small>Maternal I</small><br><span class="pill" style="background:${S.pres.Isabela?'#dff5e3;color:#1f8a33':'#fde2e2;color:#c0392b'}">${S.pres.Isabela?'Presente hoje':'Ausente hoje'}</span></div></div>
+<div class="c row hero"><div class="av">👧</div><div><b>Isabela</b><br><small>Maternal I</small><br><span class="pill" style="background:${S.pres.Isabela?'#dff5e3;color:#1f8a33':'#fde2e2;color:#c0392b'}">${S.pres.Isabela?'Presente hoje':'Ausente hoje'}</span></div></div>
 <h3>Resumo do dia</h3><div class="c">
 <div class="row sp"><span>🍎 Alimentação</span><b>${AL[S.day.alim]}</b></div><hr style="border:0;border-top:1px solid #e3e9f4">
 <div class="row sp"><span>🛏️ Sono</span><b>${S.day.sono}</b></div><hr style="border:0;border-top:1px solid #e3e9f4">
