@@ -47,7 +47,7 @@ const $=s=>document.querySelector(s);
 function go(s){S.hist.push(S.scr);S.scr=s;draw()}
 function bk(){S.scr=S.hist.pop()||START[S.role];draw()}
 function tab(s){S.hist=[];S.scr=s;draw()}
-function role(r){S.role=r;S.hist=[];S.scr=START[r];draw()}
+function setRole(r){S.role=r;S.hist=[];S.scr=START[r];draw()}
 function toast(t){const e=document.createElement('div');e.className='tt';e.textContent=t;$('.phone').append(e);setTimeout(()=>e.remove(),1800)}
 function modal(h){const e=document.createElement('div');e.className='mo';e.onclick=ev=>{if(ev.target==e)e.remove()};e.innerHTML='<div>'+h+'</div>';$('.phone').append(e)}
 function close(){document.querySelector('.mo')?.remove()}
@@ -91,7 +91,7 @@ function pay(){S.pago=true;close();draw();toast('Pagamento confirmado ✔')}
 function draw(){
  const [t,h]=SC[S.scr]();
  $('#hd').innerHTML=hd(t);$('#sc').innerHTML=h;$('#sc').scrollTop=0;
- $('#roles').innerHTML=Object.entries(ROLES).map(([k,v])=>`<button class="${k==S.role?'on':''}" onclick="role('${k}')">${v}</button>`).join('');
+ $('#roles').innerHTML=Object.entries(ROLES).map(([k,v])=>`<button class="${k==S.role?'on':''}" onclick="setRole('${k}')">${v}</button>`).join('');
  $('#nav').innerHTML=TABS[S.role].map(a=>`<button class="${(S.scr==a[0]||(S.role=='fam'&&a[0]=='mais'&&!['home','com','agenda'].includes(S.scr)))?'on':''}" onclick="tab('${a[0]}')"><span>${a[2]}</span>${a[1]}</button>`).join('');
 }
 draw();
