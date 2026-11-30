@@ -58,31 +58,40 @@ hr{border-top-color:#f0f2f7!important}
 .mo{background:#0f1b3a66;backdrop-filter:blur(2px)}.mo>div{border-radius:26px 26px 0 0;padding:22px 20px 26px}
 .tt{background:#15171c;bottom:96px;font-weight:500;box-shadow:0 8px 24px #0004}
 .emo button{border-radius:14px;background:#f1f4fa}
+
+html,body{height:auto}body{padding:0;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;justify-content:center}
+.phone{flex:1;min-height:0;height:auto;max-height:none;max-width:480px;border:0;border-radius:0;box-shadow:none;background:#f8f9fd}.phone::before{display:none}
+@media(min-width:600px){body{height:100dvh;padding:20px}.phone{flex:none;height:min(860px,100%);border-radius:30px;box-shadow:0 30px 60px -20px #1a2b5055}}
+.hd{padding:18px 20px 6px;align-items:center}.hd b{flex:1;min-width:0;font-size:23px}
+.hd .chip{width:auto;height:34px;border-radius:20px;padding:0 13px;font-size:12px;font-weight:600;flex:none;margin-left:auto;white-space:nowrap}
+.rc{display:flex;align-items:center;gap:14px;width:100%;border:0;background:#fff;border-radius:20px;padding:14px;margin:9px 0;text-align:left;cursor:pointer;color:#12305e;font:inherit;box-shadow:0 1px 2px #1a2b500a,0 6px 20px -6px #1a2b5014;transition:.15s}.rc:active{transform:scale(.98)}.rc.on{outline:2px solid #2563eb}
+.rc i{width:48px;height:48px;border-radius:16px;background:#eef3ff;display:flex;align-items:center;justify-content:center;font-size:24px;font-style:normal;flex:none}.rc b{display:block;font-size:15px}.rc em{margin-left:auto;font-style:normal;color:#9aa8c4;font-size:22px}
 </style></head><body>
-<div class="top"><h1>Doce Ninho · Mockup navegável</h1>
-<div class="roles" id="roles"></div></div>
-<div class="phone"><div class="sb"><span>9:41</span><span>📶 🔋</span></div><div id="hd"></div><div id="sc"></div><div class="nav" id="nav"></div></div>
-<div class="hint">Tudo é clicável. Mude o perfil acima: o que a Professora ou a Escola fizerem aparece para a Família.</div>
+<div class="phone"><div id="hd"></div><div id="sc"></div><div class="nav" id="nav"></div></div>
 <script>
 const M=[['aluno','Aluno','👤','#1d5fd0'],['com','Comunicação','💬','#3aae4a'],['agenda','Agenda','📅','#f58220'],['mom','Momentos','📷','#7b3fe4'],['evo','Evolução','📈','#3aae4a'],['aut','Autorizações','🛡️','#1d5fd0'],['con','Contrato','📄','#3aae4a'],['fin','Financeiro','💲','#f58220'],['dicas','Dicas','💡','#7b3fe4'],['net','Network','👥','#1d5fd0']];
 const TABS={fam:[['home','Início','🏠'],['com','Comunicação','💬'],['agenda','Agenda','📅'],['mais','Mais','⋯']],prof:[['cham','Chamada','✅'],['ag','Agenda do dia','📝'],['rec','Recados','💬']],esc:[['dash','Painel','📊'],['com2','Comunicado','📢'],['ev2','Evento','📅']]};
 const ROLES={fam:'👪 Família',prof:'👩‍🏫 Professora',esc:'🏫 Escola'},START={fam:'home',prof:'cham',esc:'dash'};
 const AL=['Não comeu','Comeu pouco','Comeu bem','Excelente'];
-const S={role:'fam',scr:'home',hist:[],auth:false,pago:false,tip:false,pres:{Isabela:true,Pedro:true,Laura:false},day:{alim:2,sono:'1h20',hum:'😄',obs:'Isabela está cada vez mais independente nas atividades.'},
+const S={role:'fam',scr:'login',hist:[],auth:false,pago:false,tip:false,pres:{Isabela:true,Pedro:true,Laura:false},day:{alim:2,sono:'1h20',hum:'😄',obs:'Isabela está cada vez mais independente nas atividades.'},
 msgs:[['Profª Carla','Hoje, 16:20','Isabela participou com entusiasmo da atividade de artes! 😊'],['Escola','Hoje, 14:30','Reunião de Pais: dia 15/11 às 19h.']],
 ev:[['15','NOV','Reunião de Pais','19h00','👥'],['20','NOV','Dia da Fantasia','Trazer fantasia!','🎭'],['25','NOV','Passeio Pedagógico','Autorização necessária','🚌']],liked:false};
 const $=s=>document.querySelector(s);
 function go(s){S.hist.push(S.scr);S.scr=s;draw()}
 function bk(){S.scr=S.hist.pop()||START[S.role];draw()}
 function tab(s){S.hist=[];S.scr=s;draw()}
-function setRole(r){S.role=r;S.hist=[];S.scr=START[r];draw()}
+function setRole(r){document.querySelector('.mo')?.remove();S.role=r;S.hist=[];S.scr=START[r];draw()}
 function toast(t){const e=document.createElement('div');e.className='tt';e.textContent=t;$('.phone').append(e);setTimeout(()=>e.remove(),1800)}
 function modal(h){const e=document.createElement('div');e.className='mo';e.onclick=ev=>{if(ev.target==e)e.remove()};e.innerHTML='<div>'+h+'</div>';$('.phone').append(e)}
 function close(){document.querySelector('.mo')?.remove()}
-const hd=(t)=>`<div class="hd">${S.hist.length?'<button onclick="bk()">←</button>':''}<b>${t}</b></div>`;
+const hd=(t)=>`<div class="hd">${S.hist.length?'<button onclick="bk()">←</button>':''}<b>${t}</b><button class="chip" onclick="pick()">${ROLES[S.role]} ▾</button></div>`;
 const grid=()=>'<div class="grid">'+M.map(m=>`<button onclick="go('${m[0]}')"><i style="background:${m[3]}">${m[2]}</i>${m[1]}</button>`).join('')+'</div>';
 const pend=()=>S.auth?0:1;
+const RC=[['fam','👪','Família','Acompanhe a rotina do seu filho'],['prof','👩‍🏫','Professora','Chamada e agenda do dia'],['esc','🏫','Escola','Painel, comunicados e eventos']];
+const cards=()=>RC.map(r=>`<button class="rc ${S.role==r[0]&&S.scr!='login'?'on':''}" onclick="setRole('${r[0]}')"><i>${r[1]}</i><span><b>${r[2]}</b><small>${r[3]}</small></span><em>›</em></button>`).join('');
+function pick(){modal(`<h3 style="margin-top:0">Trocar perfil</h3><small>Modo demonstração: veja o app como cada usuário.</small><div style="height:6px"></div>${cards()}<button class="bt l" onclick="S.hist=[];S.scr='login';draw();document.querySelector('.mo')?.remove()">Sair</button>`)}
 const SC={
+login:()=>['',`<div style="text-align:center;padding:40px 0 18px"><img src="${document.querySelector('link[rel=apple-touch-icon]').href}" width="84" height="84" alt="" style="border-radius:22px;box-shadow:0 10px 30px -10px #2563eb66"><h2 style="margin:16px 0 4px;font-size:26px;letter-spacing:-.02em">Doce Ninho</h2><small>Centro Educacional Infantil</small></div><h3>Entrar como</h3>${cards()}<p style="text-align:center;margin-top:20px"><small>Versão de demonstração · nenhum dado real</small></p>`],
 home:()=>['Olá, Mariana!',`<small>Veja como está seu filho(a) hoje:</small>
 <div class="c row hero"><div class="av">👧</div><div><b>Isabela</b><br><small>Maternal I</small><br><span class="pill" style="background:${S.pres.Isabela?'#dff5e3;color:#1f8a33':'#fde2e2;color:#c0392b'}">${S.pres.Isabela?'Presente hoje':'Ausente hoje'}</span></div></div>
 <h3>Resumo do dia</h3><div class="c">
@@ -117,9 +126,8 @@ function sendEsc(){const v=$('#co').value.trim();if(!v)return toast('Escreva o c
 function addEv(){const t=$('#et').value.trim();if(!t)return toast('Informe o nome');S.ev.push([$('#ed').value||'--','DEZ',t,$('#eo').value||'Novo evento','⭐']);['#et','#ed','#eo'].forEach(i=>$(i).value='');toast('Evento criado ✔')}
 function pay(){S.pago=true;close();draw();toast('Pagamento confirmado ✔')}
 function draw(){
- const [t,h]=SC[S.scr]();
- $('#hd').innerHTML=hd(t);$('#sc').innerHTML=h;$('#sc').scrollTop=0;
- $('#roles').innerHTML=Object.entries(ROLES).map(([k,v])=>`<button class="${k==S.role?'on':''}" onclick="setRole('${k}')">${v}</button>`).join('');
+ const [t,h]=SC[S.scr]();const lg=S.scr=='login';$('#nav').style.display=lg?'none':'';
+ $('#hd').innerHTML=lg?'':hd(t);$('#sc').innerHTML=h;$('#sc').scrollTop=0;
  $('#nav').innerHTML=TABS[S.role].map(a=>`<button class="${(S.scr==a[0]||(S.role=='fam'&&a[0]=='mais'&&!['home','com','agenda'].includes(S.scr)))?'on':''}" onclick="tab('${a[0]}')"><span>${a[2]}</span>${a[1]}</button>`).join('');
 }
 draw();
