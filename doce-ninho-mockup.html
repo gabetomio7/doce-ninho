@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doce Ninho – Mockup Navegável</title>
+<style>
+:root{--bg:#eaf1fb;--tx:#12305e;--b:#1d5fd0;--g:#3aae4a;--o:#f58220;--p:#7b3fe4;--card:#fff;--ln:#e3e9f4;--mut:#6b7a99;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1b30;--tx:#dbe6fa}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:12px}
+.top{text-align:center;margin-bottom:10px}.top h1{font-size:18px;margin:0 0 6px}
+.roles{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.roles button{border:0;border-radius:20px;padding:7px 14px;font-weight:700;cursor:pointer;background:#fff;color:var(--b)}.roles button.on{background:var(--b);color:#fff}
+.phone{width:100%;max-width:390px;height:760px;max-height:calc(100vh - 110px);min-height:560px;background:#fff;color:#12305e;border:10px solid #111;border-radius:42px;display:flex;flex-direction:column;overflow:hidden;position:relative;box-shadow:0 20px 50px #0004}
+.sb{display:flex;justify-content:space-between;padding:8px 22px 2px;font-size:12px;font-weight:700}
+.hd{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:18px}.hd button{border:0;background:#eef3fc;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer}
+#sc{flex:1;overflow:auto;padding:4px 14px 14px}
+.nav{display:flex;border-top:1px solid var(--ln);background:#fff}.nav button{flex:1;border:0;background:none;padding:8px 2px;font-size:10px;color:#6b7a99;cursor:pointer}.nav button span{display:block;font-size:19px}.nav button.on{color:var(--b);font-weight:700}
+.c{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px;margin:8px 0;box-shadow:0 1px 4px #0001}
+.pill{display:inline-block;border-radius:12px;padding:3px 10px;font-size:12px;font-weight:700}
+.bt{display:block;width:100%;border:0;border-radius:22px;padding:12px;color:#fff;font-weight:700;font-size:15px;background:var(--b);cursor:pointer;margin:8px 0}
+.bt.o{background:var(--o)}.bt.g{background:var(--g)}.bt.l{background:#eef3fc;color:var(--b)}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.grid button{border:1px solid var(--ln);background:#fff;border-radius:14px;padding:14px 6px;font-weight:700;font-size:13px;cursor:pointer;color:#12305e}
+.grid i{display:flex;width:44px;height:44px;border-radius:50%;margin:0 auto 6px;align-items:center;justify-content:center;font-style:normal;font-size:22px;color:#fff}
+.av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#ffd27a,#f58220);display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.bar{height:7px;background:#e7edf7;border-radius:4px;overflow:hidden}.bar b{display:block;height:100%;background:var(--g)}
+input,textarea,select{width:100%;border:1px solid #cfd8ea;border-radius:10px;padding:10px;font:inherit;margin:4px 0;color:#12305e;background:#fff}
+input[type=range]{padding:0}
+h3{margin:12px 0 4px;font-size:15px}small{color:#6b7a99}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tiles div{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer}
+.mo{position:absolute;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:5}.mo>div{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:18px}
+.tt{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);background:#12305e;color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;z-index:6;white-space:nowrap}
+.hint{font-size:12px;color:var(--mut);margin-top:8px;text-align:center;max-width:390px}
+.emo button{border:2px solid transparent;background:#f1f5fc;border-radius:12px;font-size:26px;padding:4px 8px;cursor:pointer}.emo button.on{border-color:var(--b)}
+</style></head><body>
+<div class="top"><h1>Doce Ninho · Mockup navegável</h1>
+<div class="roles" id="roles"></div></div>
+<div class="phone"><div class="sb"><span>9:41</span><span>📶 🔋</span></div><div id="hd"></div><div id="sc"></div><div class="nav" id="nav"></div></div>
+<div class="hint">Tudo é clicável. Mude o perfil acima: o que a Professora ou a Escola fizerem aparece para a Família.</div>
+<script>
+const M=[['aluno','Aluno','👤','#1d5fd0'],['com','Comunicação','💬','#3aae4a'],['agenda','Agenda','📅','#f58220'],['mom','Momentos','📷','#7b3fe4'],['evo','Evolução','📈','#3aae4a'],['aut','Autorizações','🛡️','#1d5fd0'],['con','Contrato','📄','#3aae4a'],['fin','Financeiro','💲','#f58220'],['dicas','Dicas','💡','#7b3fe4'],['net','Network','👥','#1d5fd0']];
+const TABS={fam:[['home','Início','🏠'],['com','Comunicação','💬'],['agenda','Agenda','📅'],['mais','Mais','⋯']],prof:[['cham','Chamada','✅'],['ag','Agenda do dia','📝'],['rec','Recados','💬']],esc:[['dash','Painel','📊'],['com2','Comunicado','📢'],['ev2','Evento','📅']]};
+const ROLES={fam:'👪 Família',prof:'👩‍🏫 Professora',esc:'🏫 Escola'},START={fam:'home',prof:'cham',esc:'dash'};
+const AL=['Não comeu','Comeu pouco','Comeu bem','Excelente'];
+const S={role:'fam',scr:'home',hist:[],auth:false,pago:false,tip:false,pres:{Isabela:true,Pedro:true,Laura:false},day:{alim:2,sono:'1h20',hum:'😄',obs:'Isabela está cada vez mais independente nas atividades.'},
+msgs:[['Profª Carla','Hoje, 16:20','Isabela participou com entusiasmo da atividade de artes! 😊'],['Escola','Hoje, 14:30','Reunião de Pais: dia 15/11 às 19h.']],
+ev:[['15','NOV','Reunião de Pais','19h00','👥'],['20','NOV','Dia da Fantasia','Trazer fantasia!','🎭'],['25','NOV','Passeio Pedagógico','Autorização necessária','🚌']],liked:false};
+const $=s=>document.querySelector(s);
+function go(s){S.hist.push(S.scr);S.scr=s;draw()}
+function bk(){S.scr=S.hist.pop()||START[S.role];draw()}
+function tab(s){S.hist=[];S.scr=s;draw()}
+function role(r){S.role=r;S.hist=[];S.scr=START[r];draw()}
+function toast(t){const e=document.createElement('div');e.className='tt';e.textContent=t;$('.phone').append(e);setTimeout(()=>e.remove(),1800)}
+function modal(h){const e=document.createElement('div');e.className='mo';e.onclick=ev=>{if(ev.target==e)e.remove()};e.innerHTML='<div>'+h+'</div>';$('.phone').append(e)}
+function close(){document.querySelector('.mo')?.remove()}
+const hd=(t)=>`<div class="hd">${S.hist.length?'<button onclick="bk()">←</button>':''}<b>${t}</b></div>`;
+const grid=()=>'<div class="grid">'+M.map(m=>`<button onclick="go('${m[0]}')"><i style="background:${m[3]}">${m[2]}</i>${m[1]}</button>`).join('')+'</div>';
+const pend=()=>S.auth?0:1;
+const SC={
+home:()=>['Olá, Mariana!',`<small>Veja como está seu filho(a) hoje:</small>
+<div class="c row"><div class="av">👧</div><div><b>Isabela</b><br><small>Maternal I</small><br><span class="pill" style="background:${S.pres.Isabela?'#dff5e3;color:#1f8a33':'#fde2e2;color:#c0392b'}">${S.pres.Isabela?'Presente hoje':'Ausente hoje'}</span></div></div>
+<h3>Resumo do dia</h3><div class="c">
+<div class="row sp"><span>🍎 Alimentação</span><b>${AL[S.day.alim]}</b></div><hr style="border:0;border-top:1px solid #e3e9f4">
+<div class="row sp"><span>🛏️ Sono</span><b>${S.day.sono}</b></div><hr style="border:0;border-top:1px solid #e3e9f4">
+<div class="row sp"><span>⭐ Atividades</span><b>Brincadeiras livres</b></div><hr style="border:0;border-top:1px solid #e3e9f4">
+<div class="row sp"><span>Humor</span><b style="font-size:22px">${S.day.hum}</b></div></div>
+<h3>Tudo em um só lugar</h3>`+grid()],
+mais:()=>['Mais',grid()],
+aluno:()=>SC.home(),
+com:()=>['Comunicação',S.msgs.map(m=>`<div class="c"><div class="row sp"><b>${m[0]}</b><small>${m[1]}</small></div><div style="background:#eef3fc;border-radius:10px;padding:8px;margin-top:6px">${m[2]}</div></div>`).join('')+`<button class="bt" onclick="modal('<h3>Nova mensagem</h3><textarea id=nm rows=3 placeholder=Escreva...></textarea><button class=bt onclick=sendFam()>Enviar</button>')">✎ Nova mensagem</button>`],
+agenda:()=>['Agenda','<h3>Próximos eventos</h3>'+S.ev.map(e=>`<div class="c row"><div style="text-align:center;min-width:42px"><small>${e[1]}</small><br><b style="font-size:20px">${e[0]}</b></div><div style="flex:1"><b>${e[2]}</b><br><small>${e[3]}</small></div><span style="font-size:24px">${e[4]}</span></div>`).join('')+`<h3>Autorizações pendentes ${pend()?'<span class="pill" style="background:#f58220;color:#fff">1</span>':''}</h3>`+(pend()?`<div class="c"><b>Passeio ao Parque</b><br><small>Confirmar autorização</small><button class="bt o" onclick="go('aut')">Autorizar agora</button></div>`:'<div class="c"><small>Nenhuma pendência 🎉</small></div>')],
+mom:()=>['Momentos',`<div style="height:170px;border-radius:14px;background:linear-gradient(135deg,#ffe29a,#ff9a76);display:flex;align-items:center;justify-content:center;font-size:80px">🎨</div><div class="row sp" style="padding:6px"><span><b>Atividade de Artes</b><br><small>Hoje, 10:30</small></span><button onclick="S.liked=!S.liked;draw()" style="border:0;background:none;font-size:26px;cursor:pointer">${S.liked?'❤️':'🤍'}</button></div><div class="tiles">${['🧸','🎵','🧩','🚂','🌈','🍎'].map((e,i)=>`<div style="background:hsl(${i*55+20},80%,85%)" onclick="toast('Abrindo foto (simulado)')">${e}</div>`).join('')}</div><button class="bt l" onclick="toast('Baixando fotos...')">⬇ Baixar fotos</button>`],
+evo:()=>['Evolução','<div class="c">'+[['Coordenação Motora','Excelente',95],['Linguagem','Muito Bom',80],['Interação Social','Excelente',90],['Autonomia','Bom',65]].map(a=>`<div class="row sp"><b>${a[0]}</b><span>⭐</span></div><small>${a[1]}</small><div class="bar"><b style="width:${a[2]}%"></b></div><br>`).join('')+`</div><div class="c" style="background:#eef3fc"><small>Observação da professora:</small><br>${S.day.obs}</div>`],
+aut:()=>['Autorizações',`<div class="c" style="text-align:center"><b>Passeio ao Parque</b><br><small>Precisamos da sua autorização para o passeio do dia 20/11.</small><div style="font-size:60px">🚌</div>${S.auth?'<span class="pill" style="background:#dff5e3;color:#1f8a33">✔ Autorizado</span>':'<button class="bt" onclick="S.auth=true;toast(\'Autorização enviada ✔\');draw()">Autorizar</button>'}</div><h3>Minhas autorizações</h3><div class="c">✅ Festa da Primavera <small>– Autorizada em 10/11</small></div>${S.auth?'<div class="c">✅ Passeio ao Parque <small>– Autorizada agora</small></div>':''}`],
+con:()=>['Contrato',`<div class="c row"><span style="font-size:36px">📄</span><div><b>Contrato Escolar</b><br><small>Ano Letivo 2026</small></div></div><button class="bt l" onclick="toast('Abrindo contrato (simulado)')">Visualizar Contrato</button><h3>Documentos importantes</h3>${['Regimento Interno','Calendário Escolar','Cardápio do Mês'].map(d=>`<div class="c row sp" onclick="toast('Abrindo ${d}')" style="cursor:pointer"><span>📑 ${d}</span><span>›</span></div>`).join('')}`],
+fin:()=>['Financeiro',`<h3>Mensalidades</h3><div class="c row sp"><div><small>Novembro/2026</small><br><b>R$ 1.250,00</b></div><span class="pill" style="background:${S.pago?'#dff5e3;color:#1f8a33':'#ffe9d2;color:#c4600a'}">${S.pago?'Pago ✔':'Em aberto'}</span></div><div class="c row sp"><div><small>Dezembro/2026</small><br><b>R$ 1.250,00</b></div><span class="pill" style="background:#ffe9d2;color:#c4600a">Em aberto</span></div><button class="bt" onclick="modal('<h3>Pagar via PIX</h3><div style=\\'background:#eef3fc;padding:14px;border-radius:12px;font-family:monospace;word-break:break-all;font-size:12px\\'>00020126580014br.gov.bcb.pix0136doceninho-demo-5204000053039865802BR</div><button class=bt onclick=pay()>Copiar e simular pagamento</button>')">Ver boletos / PIX</button><div class="c row sp" onclick="toast('Histórico (simulado)')" style="cursor:pointer"><span>🕘 Histórico de pagamentos</span><span>›</span></div>`],
+dicas:()=>['Dicas',`<div style="height:140px;border-radius:14px;background:linear-gradient(135deg,#cfe3ff,#b9f0c8);display:flex;align-items:center;justify-content:center;font-size:76px">🧸📖</div><h3>Como estimular a linguagem na primeira infância?</h3><small>Pequenas atitudes fazem grande diferença no desenvolvimento do seu filho.</small><br><br><a href="#dicas" onclick="S.tip=!S.tip;draw();return false" style="color:#1d5fd0;font-weight:700">${S.tip?'Mostrar menos':'Ler mais →'}</a>${S.tip?'<p>Converse, leia em voz alta todos os dias, nomeie objetos e cante com a criança. Dê tempo para ela responder.</p>':''}`],
+net:()=>['Network',`<div class="c" style="text-align:center"><b>Conecte-se com outras famílias da nossa escola!</b><div style="font-size:54px">👩‍👧 👨‍👧 👪</div><button class="bt" onclick="toast('Entrando na comunidade (simulado)')">Acessar Comunidade</button><small>Troque experiências, compartilhe dicas e faça parte da nossa rede.</small></div>`],
+// Professora
+cham:()=>['Chamada · Maternal I',`<small>Toque para marcar presença</small>`+Object.keys(S.pres).map(n=>`<div class="c row sp"><span class="row"><span class="av" style="width:42px;height:42px;font-size:22px">🙂</span><b>${n}</b></span><button onclick="S.pres['${n}']=!S.pres['${n}'];draw()" class="pill" style="border:0;cursor:pointer;background:${S.pres[n]?'#dff5e3;color:#1f8a33':'#fde2e2;color:#c0392b'}">${S.pres[n]?'Presente':'Ausente'}</button></div>`).join('')],
+ag:()=>['Agenda do dia · Isabela',`<div class="c"><b>🍎 Alimentação:</b> <span id=al>${AL[S.day.alim]}</span><input type="range" min="0" max="3" value="${S.day.alim}" oninput="S.day.alim=+this.value;$('#al').textContent=AL[this.value]"></div><div class="c"><b>🛏️ Sono</b><select onchange="S.day.sono=this.value">${['Não dormiu','0h40','1h00','1h20','2h00'].map(o=>`<option ${o==S.day.sono?'selected':''}>${o}</option>`).join('')}</select></div><div class="c"><b>Humor</b><div class="emo row">${['😄','🙂','😐','😢'].map(e=>`<button class="${e==S.day.hum?'on':''}" onclick="S.day.hum='${e}';draw()">${e}</button>`).join('')}</div></div><div class="c"><b>Observação para a família</b><textarea rows="3" oninput="S.day.obs=this.value">${S.day.obs}</textarea></div><button class="bt g" onclick="toast('Agenda enviada à família ✔')">Salvar e enviar à família</button>`],
+rec:()=>['Recados',`<textarea id=pr rows=4 placeholder="Escreva um recado para as famílias..."></textarea><button class="bt" onclick="sendProf()">Enviar recado</button>`],
+// Escola
+dash:()=>['Painel da escola',`<div class="grid">${[['Alunos','100'],['Professores','15'],['Presentes hoje',Object.values(S.pres).filter(Boolean).length+'/3 (turma)'],['Mensalidades em aberto',S.pago?'13':'14']].map(a=>`<div class="c" style="text-align:center;margin:0"><small>${a[0]}</small><br><b style="font-size:20px">${a[1]}</b></div>`).join('')}</div><h3>Frequência por turma</h3><div class="c">${[['Berçário',92],['Maternal I',88],['Maternal II',95]].map(t=>`<div class="row sp"><small>${t[0]}</small><small>${t[1]}%</small></div><div class="bar"><b style="width:${t[1]}%"></b></div><br>`).join('')}</div>`],
+com2:()=>['Novo comunicado',`<textarea id=co rows=4 placeholder="Comunicado para todas as famílias..."></textarea><button class="bt o" onclick="sendEsc()">Enviar a todas as famílias</button>`],
+ev2:()=>['Novo evento',`<input id=et placeholder="Nome do evento"><input id=ed placeholder="Dia (ex: 30)" type="number"><input id=eo placeholder="Observação"><button class="bt g" onclick="addEv()">Criar evento na agenda</button>`]
+};
+function sendFam(){const v=$('#nm').value.trim();if(!v)return;S.msgs.unshift(['Você','Agora',v]);close();draw();toast('Mensagem enviada ✔')}
+function sendProf(){const v=$('#pr').value.trim();if(!v)return toast('Escreva o recado');S.msgs.unshift(['Profª Carla','Agora',v]);$('#pr').value='';toast('Recado enviado às famílias ✔')}
+function sendEsc(){const v=$('#co').value.trim();if(!v)return toast('Escreva o comunicado');S.msgs.unshift(['Escola','Agora',v]);$('#co').value='';toast('Comunicado enviado ✔')}
+function addEv(){const t=$('#et').value.trim();if(!t)return toast('Informe o nome');S.ev.push([$('#ed').value||'--','DEZ',t,$('#eo').value||'Novo evento','⭐']);['#et','#ed','#eo'].forEach(i=>$(i).value='');toast('Evento criado ✔')}
+function pay(){S.pago=true;close();draw();toast('Pagamento confirmado ✔')}
+function draw(){
+ const [t,h]=SC[S.scr]();
+ $('#hd').innerHTML=hd(t);$('#sc').innerHTML=h;$('#sc').scrollTop=0;
+ $('#roles').innerHTML=Object.entries(ROLES).map(([k,v])=>`<button class="${k==S.role?'on':''}" onclick="role('${k}')">${v}</button>`).join('');
+ $('#nav').innerHTML=TABS[S.role].map(a=>`<button class="${(S.scr==a[0]||(S.role=='fam'&&a[0]=='mais'&&!['home','com','agenda'].includes(S.scr)))?'on':''}" onclick="tab('${a[0]}')"><span>${a[2]}</span>${a[1]}</button>`).join('');
+}
+draw();
+</script></body></html>
